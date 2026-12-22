@@ -1,6 +1,6 @@
 // Tudo que muda de um cliente para outro fica aqui.
 window.BARBEARIA = {
-  nome: "Dom Bento",
+  nome: "Velha Navalha",
   whatsapp: "", // ex.: "5511999999999". Vazio = modo demonstração, nada é enviado.
   servicos: [
     { nome: "Corte na tesoura ou máquina", preco: 55, min: 40 },

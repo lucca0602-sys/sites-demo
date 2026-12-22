@@ -1,4 +1,4 @@
-# Dom Bento Barbearia (site de exemplo)
+# Velha Navalha Barbearia (site de exemplo)
 
 Modelo estático (HTML, CSS e JS, sem build) para apresentar a donos de barbearia.
 Nome, preços, endereço e telefone são fictícios.
