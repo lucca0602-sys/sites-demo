@@ -5,7 +5,7 @@ const DIAS = ["Domingo", "Segunda", "Terça", "Quarta", "Quinta", "Sexta", "Sáb
 const hhmm = (m) => `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
 
 $("tabela").innerHTML = cfg.servicos
-  .map((s) => `<li><b>${s.nome}</b><span>${s.min} min</span><strong>${real(s.preco)}</strong></li>`)
+  .map((s) => `<li><b>${s.nome}</b><i></i><span>${s.min} min</span><strong>${real(s.preco)}</strong></li>`)
   .join("");
 
 const ficha = (name, value, texto, checked) =>
