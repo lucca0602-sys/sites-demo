@@ -5,7 +5,7 @@ const DIAS = ["Domingo", "Segunda", "Terça", "Quarta", "Quinta", "Sexta", "Sáb
 const hhmm = (m) => `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
 
 $("tabela").innerHTML = cfg.servicos
-  .map((s) => `<li><b>${s.nome}</b><i></i><span>${s.min} min</span><strong>${real(s.preco)}</strong></li>`)
+  .map((s) => `<li><button type="button"><b>${s.nome}</b><i></i><span>${s.min} min</span><strong>${real(s.preco)}</strong></button></li>`)
   .join("");
 
 const ficha = (name, value, texto, checked) =>
@@ -84,14 +84,42 @@ const h = cfg.horarios[agora.getDay()];
 const aberto = h && minutoAgora >= h[0] * 60 && minutoAgora < h[1] * 60;
 $("status").textContent = aberto ? `Aberto agora, até as ${h[1]}h` : "Fechado agora. O agendamento funciona a qualquer hora.";
 
+// Tocar em um preço já deixa o serviço escolhido no agendamento.
+$("tabela").querySelectorAll("button").forEach((botao, i) =>
+  botao.addEventListener("click", () => {
+    const opcao = $("form").querySelectorAll("[name=servico]")[i];
+    opcao.checked = true;
+    opcao.dispatchEvent(new Event("change", { bubbles: true }));
+    $("agendar").scrollIntoView();
+  })
+);
+
+// Nome do cliente vindo do link (?nome=...). Sempre como texto, nunca como HTML.
+const nome = (new URLSearchParams(location.search).get("nome") || "").trim().slice(0, 24);
+const marca = nome || cfg.nome;
+document.querySelectorAll("[data-nome]").forEach((el) => (el.textContent = marca));
+$("arco-nome").textContent = marca;
+if (nome) {
+  document.title = `${nome} | Proposta de site`;
+  $("aviso-texto").textContent = `Proposta de site para ${nome}. Preços, horários e endereço são exemplos.`;
+}
+document.fonts.ready.then(() => {
+  const t = $("arco-nome");
+  if (t.getComputedTextLength() > 900) {
+    t.setAttribute("textLength", "900");
+    t.setAttribute("lengthAdjust", "spacingAndGlyphs");
+  }
+});
+
 // Só existe na demo: o botão some junto com o aviso no site do cliente.
-const copiar = $("copiar");
-if (copiar) copiar.addEventListener("click", async () => {
-  const link = location.origin + location.pathname;
+$("copiar").addEventListener("click", () => $("proposta").showModal());
+$("gerar").addEventListener("click", async () => {
+  const cliente = $("cliente").value.trim();
+  const link = location.origin + location.pathname + (cliente ? `?nome=${encodeURIComponent(cliente)}` : "");
   try {
     await navigator.clipboard.writeText(link);
-    copiar.textContent = "Link copiado";
-    setTimeout(() => (copiar.textContent = "Copiar link"), 2500);
+    $("gerar").textContent = "Link copiado";
+    setTimeout(() => ($("gerar").textContent = "Copiar link"), 2500);
   } catch {
     prompt("Copie o link:", link);
   }

@@ -10,3 +10,7 @@ Nome, preços, endereço e telefone são fictícios.
 
 ## Rodar local
 `python3 -m http.server`
+
+## Proposta personalizada
+Acrescente `?nome=Nome+da+Barbearia` ao link (ou use o botão "Copiar link para cliente").
+A prévia do link no WhatsApp (`img/previa.jpg`) continua com o nome do exemplo.

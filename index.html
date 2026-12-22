@@ -7,6 +7,10 @@
 <title>Dom Bento Barbearia | Site de exemplo</title>
 <meta name="description" content="Modelo de site para barbearia. Nome, preços e endereço são fictícios.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23111'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-family='sans-serif' font-weight='900' font-size='18' fill='%23fff'%3EDB%3C/text%3E%3C/svg%3E">
+<meta property="og:title" content="Um site para a sua barbearia">
+<meta property="og:description" content="Veja o exemplo, com agendamento pelo WhatsApp.">
+<meta property="og:image" content="https://barbearia-modelo-six-ivory.vercel.app/img/previa.jpg">
+<meta property="og:type" content="website">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -15,14 +19,15 @@
   <symbol id="bigode" viewBox="0 0 120 40"><path fill="currentColor" d="M60 12c8-10 22-9 30 1 7 9 17 12 27 3-3 17-20 24-35 20-10-3-17-7-22-14-5 7-12 11-22 14C23 40 6 33 3 16c10 9 20 6 27-3 8-10 22-11 30-1Z"/></symbol>
   <symbol id="navalha-i" viewBox="0 0 120 40"><path fill="currentColor" d="M4 8h66l6 8-4 8H12C6 22 3 16 4 8Z"/><path fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" d="M72 18c16 2 28 8 42 16"/><circle cx="76" cy="18" r="4" fill="currentColor"/></symbol>
 </svg>
-<p class="aviso">Site de exemplo. A barbearia, os preços e o endereço são fictícios. <button type="button" id="copiar">Copiar link</button></p>
+<p class="aviso"><span id="aviso-texto">Site de exemplo. A barbearia, os preços e o endereço são fictícios.</span> <button type="button" id="copiar">Copiar link para cliente</button></p>
 
 <div class="faixa" aria-hidden="true"></div>
 <header class="topo">
-  <a class="marca" href="#inicio">Dom Bento<small>Barbearia</small></a>
+  <a class="marca" href="#inicio"><span data-nome>Dom Bento</span><small>Barbearia</small></a>
   <nav aria-label="Principal">
     <a href="#precos">Preços</a>
     <a href="#casa">A casa</a>
+    <a href="#duvidas">Dúvidas</a>
     <a href="#onde">Onde fica</a>
   </nav>
   <a class="botao" href="#agendar">Agendar</a>
@@ -30,20 +35,21 @@
 
 <main id="inicio">
   <section class="capa">
+    <img class="fundo" src="img/salao.jpg" alt="Salão com cadeiras de barbeiro verdes e piso xadrez" width="1600" height="1067" fetchpriority="high">
+    <div class="poste esq" aria-hidden="true"><i></i></div>
+    <div class="poste dir" aria-hidden="true"><i></i></div>
     <div class="capa-texto">
-      <svg class="ic bigode" aria-hidden="true"><use href="#bigode"/></svg>
+      <svg class="letreiro-arco" viewBox="0 0 1000 300" aria-hidden="true">
+        <path id="arco" d="M40 270 Q500 30 960 270" fill="none"/>
+        <text text-anchor="middle"><textPath href="#arco" startOffset="50%" id="arco-nome">Dom Bento</textPath></text>
+      </svg>
+      <p class="oficio">Barbearia</p>
       <h1>Cabelo e barba feitos sem pressa</h1>
-      <p>Barbearia de bairro, de terça a sábado. Escolha o serviço e o horário aqui e confirme pelo WhatsApp.</p>
       <div class="acoes">
         <a class="botao grande" href="#agendar">Agendar horário</a>
         <a class="link" href="#precos">Ver preços</a>
       </div>
       <p class="status" id="status"></p>
-    </div>
-    <div class="vitrine">
-      <div class="poste" aria-hidden="true"><i></i></div>
-      <figure class="foto capa-foto"><img src="img/capa.jpg" alt="Barbeiro fazendo o acabamento na nuca de um cliente" width="1200" height="1600" fetchpriority="high"></figure>
-      <div class="poste" aria-hidden="true"><i></i></div>
     </div>
   </section>
 
@@ -53,19 +59,20 @@
     <div class="quadro">
       <svg class="ic tes" aria-hidden="true"><use href="#tesoura"/></svg>
       <h2>Tabela da casa</h2>
+      <p class="dica">Toque em um serviço para agendar.</p>
       <ul id="tabela" class="tabela"></ul>
     </div>
     <p class="nota">Pix, cartão ou dinheiro. Atrasou mais de 15 minutos, a gente remarca.</p>
   </section>
 
   <section class="casa" id="casa">
-    <figure class="foto casa-a"><img src="img/salao.jpg" alt="Salão com cadeiras de barbeiro verdes e piso xadrez" width="1600" height="1067" loading="lazy"></figure>
+    <figure class="foto casa-a"><img src="img/capa.jpg" alt="Barbeiro fazendo o acabamento na nuca de um cliente" width="1200" height="1600" loading="lazy"></figure>
     <div class="casa-texto">
       <h2>Cadeira boa, toalha quente e café passado</h2>
       <p>O corte começa com conversa: como o cabelo cresce, quanto tempo você tem de manhã, o que não deu certo da última vez. Só depois a máquina liga.</p>
       <p>A barba é feita com navalha de lâmina descartável, trocada na sua frente.</p>
     </div>
-    <figure class="foto casa-c"><img src="img/corte.jpg" alt="Barbeiro aparando a barba de um cliente" width="1200" height="800" loading="lazy"></figure>
+    <figure class="foto casa-c"><img src="img/corte.jpg" alt="Barbeiro aparando a barba de um cliente" width="1400" height="934" loading="lazy"></figure>
   </section>
 
   <section class="cadeira" aria-labelledby="t-cadeira">
@@ -109,6 +116,14 @@
     </dialog>
   </section>
 
+  <section class="duvidas" id="duvidas">
+    <h2>Antes de vir</h2>
+    <details><summary>Preciso marcar horário?</summary><p>Marcando, você não espera. Quem chega sem hora entra no primeiro intervalo livre.</p></details>
+    <details><summary>Como faço para remarcar ou cancelar?</summary><p>Mande uma mensagem no WhatsApp com pelo menos duas horas de antecedência.</p></details>
+    <details><summary>Quais formas de pagamento?</summary><p>Pix, cartão de débito ou crédito e dinheiro.</p></details>
+    <details><summary>Atendem crianças?</summary><p>Sim. O corte infantil vale até 10 anos, com um responsável junto.</p></details>
+  </section>
+
   <section class="onde" id="onde">
     <div>
       <h2>Onde fica</h2>
@@ -121,9 +136,18 @@
 
 <footer>
   <svg class="ic bigode" aria-hidden="true"><use href="#bigode"/></svg>
-  <p class="letreiro">Dom Bento</p>
+  <p class="letreiro" data-nome>Dom Bento</p>
   <p>Modelo de site para barbearias. Nenhum agendamento é registrado. Créditos das fotos em <a href="CREDITOS.md">CREDITOS.md</a>.</p>
 </footer>
+
+<a class="fixo" href="#agendar">Agendar horário</a>
+
+<dialog id="proposta">
+  <h3>Link para o cliente</h3>
+  <p>Escreva o nome da barbearia e o site abre com ele no letreiro. Deixe vazio para copiar o exemplo original.</p>
+  <label class="campo">Nome da barbearia<input id="cliente" maxlength="24" autocomplete="off"></label>
+  <div class="acoes"><button type="button" class="botao" id="gerar">Copiar link</button><form method="dialog"><button class="link-botao">Fechar</button></form></div>
+</dialog>
 
 <script src="config.js"></script>
 <script src="app.js"></script>
