@@ -12,6 +12,7 @@ h1{font-size:clamp(3.4rem,8.5vw,7.5rem)}
 h2{font-size:clamp(2.4rem,5vw,4.2rem);margin-bottom:1.5rem}
 h3{font-size:2rem;margin-bottom:.75rem}
 .aviso{background:var(--latao);text-align:center;font-size:.875rem;font-weight:600;padding:.4rem 1rem}
+.aviso button{margin-left:.6rem;background:var(--tinta);color:#fff;border:0;border-radius:3px;padding:.3rem .8rem;font:inherit;cursor:pointer}
 .topo{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:1.5rem;padding:.75rem var(--margem);background:var(--azulejo);color:var(--louca)}
 .marca{font-size:1.9rem;text-decoration:none;margin-right:auto}
 nav{display:flex;gap:1.5rem}

@@ -83,3 +83,16 @@ $("semana").innerHTML = [1, 2, 3, 4, 5, 6, 0]
 const h = cfg.horarios[agora.getDay()];
 const aberto = h && minutoAgora >= h[0] * 60 && minutoAgora < h[1] * 60;
 $("status").textContent = aberto ? `Aberto agora, até as ${h[1]}h` : "Fechado agora. O agendamento funciona a qualquer hora.";
+
+// Só existe na demo: o botão some junto com o aviso no site do cliente.
+const copiar = $("copiar");
+if (copiar) copiar.addEventListener("click", async () => {
+  const link = location.origin + location.pathname;
+  try {
+    await navigator.clipboard.writeText(link);
+    copiar.textContent = "Link copiado";
+    setTimeout(() => (copiar.textContent = "Copiar link"), 2500);
+  } catch {
+    prompt("Copie o link:", link);
+  }
+});
