@@ -104,13 +104,15 @@ if (nome) {
   document.title = `${nome} | Proposta de site`;
   $("aviso-texto").textContent = `Proposta de site para ${nome}. Preços, horários e endereço são exemplos.`;
 }
-document.fonts.ready.then(() => {
-  const t = $("arco-nome");
-  if (t.getComputedTextLength() > 900) {
-    t.setAttribute("textLength", "900");
-    t.setAttribute("lengthAdjust", "spacingAndGlyphs");
-  }
-});
+// O nome precisa caber inteiro no arco: o que passa da curva não é desenhado.
+// A largura é medida num canvas, depois que a fonte carrega.
+function ajustarLetreiro() {
+  const ctx = document.createElement("canvas").getContext("2d");
+  ctx.font = "100px Rye";
+  const largura = ctx.measureText(marca).width;
+  $("arco-nome").parentElement.style.fontSize = `${Math.min(150, (820 / largura) * 100)}px`;
+}
+document.fonts.load("100px Rye", marca).then(ajustarLetreiro, ajustarLetreiro);
 
 // Só existe na demo: o botão some junto com o aviso no site do cliente.
 $("copiar").addEventListener("click", () => $("proposta").showModal());

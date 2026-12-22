@@ -39,7 +39,7 @@ nav a:hover,.link:hover{text-decoration:underline;text-underline-offset:.35em}
 .capa::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at center,#000d 0 30%,#0008 75%)}
 .capa-texto{display:grid;justify-items:center;gap:1.1rem;width:min(56rem,100%)}
 .letreiro-arco{width:100%;overflow:visible;margin-bottom:-6%}
-.letreiro-arco text{font:400 150px Rye,Georgia,serif;fill:var(--branco)}
+.letreiro-arco text{font:400 100px Rye,Georgia,serif;fill:var(--branco)}
 .oficio{font:italic 400 clamp(1.4rem,3vw,2rem)/1 Antiga,serif;display:flex;align-items:center;gap:1rem}
 .oficio::before,.oficio::after{content:"";width:clamp(3rem,10vw,7rem);height:6px;border-block:1px solid}
 .capa h1{font-size:clamp(1.6rem,3.2vw,2.5rem);margin-top:.75rem}
