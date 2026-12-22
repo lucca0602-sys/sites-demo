@@ -100,6 +100,7 @@ const marca = nome || cfg.nome;
 document.querySelectorAll("[data-nome]").forEach((el) => (el.textContent = marca));
 $("arco-nome").textContent = marca;
 if (nome) {
+  if (/barbearia|barber/i.test(nome)) document.querySelectorAll(".oficio, .marca small").forEach((el) => (el.hidden = true));
   document.title = `${nome} | Proposta de site`;
   $("aviso-texto").textContent = `Proposta de site para ${nome}. Preços, horários e endereço são exemplos.`;
 }
