@@ -6,7 +6,7 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:6rem}
 body{font:400 1.125rem/1.6 Antiga,Georgia,serif;background:var(--papel);color:var(--preto)}
-img{display:block;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.12)}
+img{display:block;width:100%;height:100%;object-fit:cover}
 a{color:inherit}
 :focus-visible{outline:3px dashed currentColor;outline-offset:4px}
 h1,h2,h3{font-family:Ultra,Georgia,serif;font-weight:400;line-height:1.08;text-wrap:balance}

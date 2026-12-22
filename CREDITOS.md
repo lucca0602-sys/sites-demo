@@ -1,7 +1,7 @@
 # Créditos
 
 ## Fotos
-Do Pexels, sob a licença Pexels (https://www.pexels.com/license/). Redimensionadas e exibidas em preto e branco.
+Do Pexels, sob a licença Pexels (https://www.pexels.com/license/). Redimensionadas.
 
 - capa.jpg: https://www.pexels.com/photo/4663135/
 - salao.jpg: https://www.pexels.com/photo/37764947/
